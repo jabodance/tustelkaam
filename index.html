@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#141210">
+<title>Tustelkaam — prototipe tahap A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="kamera">
+
+  <!-- Pelat atas krom -->
+  <header class="pelat">
+    <div class="hitung" title="Jumlah catatan uji">
+      <span class="angka" id="hitung">00</span>
+      <span class="label">CATATAN</span>
+    </div>
+    <div class="merek">TUSTELKAAM<small>PROTOTIPE · TAHAP A</small></div>
+    <button class="kenop" id="bukaPanel" aria-label="Buka panel uji">
+      <span class="kenop-badan"></span>
+      <span class="label">UJI</span>
+    </button>
+  </header>
+
+  <!-- Bidik -->
+  <section class="bidik" id="bidik">
+    <video id="video" playsinline muted autoplay></video>
+    <i class="sudut s1"></i><i class="sudut s2"></i><i class="sudut s3"></i><i class="sudut s4"></i>
+
+    <button class="pita atas" id="pilihBenda" aria-label="Ganti benda yang dicari">
+      <span class="kecil">YANG DICARI · ketuk untuk ganti</span>
+      <span class="benda" id="namaBenda">—</span>
+    </button>
+
+    <div class="pita bawah">
+      <p class="bicara" id="bicara">Pencet rana untuk membangunkan Tustelkaam.</p>
+      <p class="baca" id="baca"></p>
+      <div class="nilai" id="nilai" hidden>
+        <span>Benda itu memang ada di bidik?</span>
+        <button data-nilai="ada">ADA</button>
+        <button data-nilai="tidak">TIDAK ADA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Badan bawah -->
+  <footer class="badan">
+    <div class="kredit">
+      Tustelkaam.<br>
+      Kamera yang menolak memotret.<br>
+      created by Unggul Kardjono
+    </div>
+    <button class="rana" id="rana" aria-label="Rana"><span></span></button>
+    <div class="ukur">
+      <span id="persen">—</span>
+      <span class="label">YAKIN</span>
+    </div>
+  </footer>
+</main>
+
+<!-- Pemilih benda -->
+<div class="lembar" id="lembarBenda" hidden>
+  <div class="lembar-isi">
+    <div class="lembar-kepala">
+      <h2>Pilih satu benda untuk diuji</h2>
+      <button class="tutup" data-tutup>TUTUP</button>
+    </div>
+    <div id="daftarBenda"></div>
+  </div>
+</div>
+
+<!-- Panel uji -->
+<div class="lembar" id="lembarPanel" hidden>
+  <div class="lembar-isi">
+    <div class="lembar-kepala">
+      <h2>Panel uji</h2>
+      <button class="tutup" data-tutup>TUTUP</button>
+    </div>
+
+    <label class="baris">
+      <span>Ambang rana menyala: <b id="ambangTeks">40%</b></span>
+      <input type="range" id="ambang" min="5" max="95" step="5" value="40">
+    </label>
+    <p class="ket">Rana menyala jika benda yang dicari jadi tebakan pertama model dan keyakinannya di atas ambang ini.</p>
+
+    <label class="baris">
+      <span>Model</span>
+      <select id="model">
+        <option value="Xenova/mobileclip_s0">MobileCLIP-S0 (paling kecil)</option>
+        <option value="Xenova/clip-vit-base-patch32">CLIP ViT-B/32 (lebih besar)</option>
+        <option value="Xenova/clip-vit-base-patch16">CLIP ViT-B/16 (paling besar, lambat)</option>
+      </select>
+    </label>
+    <label class="baris">
+      <span>Ketelitian angka</span>
+      <select id="dtype">
+        <option value="q8">q8 (unduhan kecil)</option>
+        <option value="fp16">fp16</option>
+        <option value="fp32">fp32 (unduhan besar)</option>
+      </select>
+    </label>
+    <label class="baris">
+      <span>Mesin</span>
+      <select id="mesin">
+        <option value="wasm">WASM (jalan di semua ponsel)</option>
+        <option value="webgpu">WebGPU (lebih cepat, tidak semua ponsel)</option>
+      </select>
+    </label>
+    <button class="tombol" id="terapkan">Terapkan dan muat ulang</button>
+    <p class="ket" id="infoModel"></p>
+
+    <h3>Ringkasan catatan</h3>
+    <div id="ringkasan"></div>
+
+    <div class="tombol-baris">
+      <button class="tombol utama" id="unduh">Unduh catatan (CSV)</button>
+      <button class="tombol" id="hapus">Hapus semua catatan</button>
+    </div>
+    <p class="ket">Catatan tersimpan di browser ponsel ini saja sampai diunduh atau dihapus.</p>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
